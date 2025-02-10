@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Representations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .system {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+
+        h2 {
+            color: #007BFF;
+        }
+
+        .input {
+            margin: 5px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Questions</h1>
+
+        <section class="system" id="withdrawal">
+            <h2>ATM Withdrawal System</h2>
+            <div class="input">
+                <label for="balance">Balance:</label>
+                <input type="number" id="balance" placeholder="Enter balance">
+            </div>
+            <div class="input">
+                <label for="amount">Amount to Withdraw:</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+            <div class="input">
+                <label for="pin">PIN:</label>
+                <input type="password" id="pin" placeholder="Enter PIN">
+            </div>
+            <div class="input">
+                <label for="entered-pin">Entered PIN:</label>
+                <input type="password" id="entered-pin" placeholder="Enter your PIN">
+            </div>
+            <button onclick="atm()">Withdraw</button>
+            <div class="result" id="result"></div>
+        </section>
+
+        <section class="system" id="onlineshopping">
+            <h2>Online Shopping Discount</h2>
+            <div class="input">
+                <label for="samount">Order Amount:</label>
+                <input type="number" id="samount" placeholder="Enter order amount">
+            </div>
+            <button onclick="amt()">Calculate Final Amount</button>
+            <div class="result" id="result1"></div>
+        </section>
+
+        <section class="system" id="student">
+            <h2>Student Grading System</h2>
+            <div class="input">
+                <label for="marks">Marks:</label>
+                <input type="number" id="marks" placeholder="Enter marks">
+            </div>
+            <div class="input">
+                <label for="attendance">Attendance (%):</label>
+                <input type="number" id="attendance" placeholder="Enter attendance percentage">
+            </div>
+            <button onclick="grade()">Calculate Grade</button>
+            <div class="result" id="gresult"></div>
+        </section>
+
+        <section class="system" id="traffic">
+            <h2>Smart Traffic Light System</h2>
+            <div class="input">
+                <label for="density">Traffic Density:</label>
+                <input type="text" id="density" placeholder="Enter traffic density (Heavy, Moderate, Light)">
+            </div>
+            <button onclick="control()">Get Green Light Duration</button>
+            <div class="result" id="tresult"></div>
+        </section>
+
+        <section class="system" id="movie">
+            <h2>Movie Ticket Pricing</h2>
+            <div class="input">
+                <label for="age">Age:</label>
+                <input type="number" id="age" placeholder="Enter age">
+            </div>
+            <div class="input">
+                <label for="time">Show Time (24-hour format):</label>
+                <input type="number" id="time" placeholder="Enter show time (0-23)">
+            </div>
+            <button onclick="ticket()">Calculate Ticket Price</button>
+            <div class="result" id="tiresult"></div>
+        </section>
+
+        <section class="system" id="job">
+            <h2>Job Application Filter</h2>
+            <div class="input">
+                <label for="ascore">Applicant Score:</label>
+                <input type="number" id="ascore" placeholder="Enter applicant score">
+            </div>
+            <div class="input">
+                <label for="reqscore">Required Score:</label>
+                <input type="number" id="reqscore" placeholder="Enter required score">
+            </div>
+            <button onclick="job()">Filter Applicants</button>
+            <div class="result" id="jresult"></div>
+        </section>
+
+        <section class="system" id="coupon">
+            <h2>E-commerce Coupon Redemption</h2>
+            <div class="input">
+                <label for="code">Coupon Code:</label>
+                <input type="text" id="code" placeholder="Enter coupon code">
+            </div>
+            <div class="input">
+                <label for="total">Order Total:</label>
+                <input type="number" id="total" placeholder="Enter order total">
+            </div>
+            <button onclick="coupon()">Apply Coupon</button>
+            <div class="result" id="cresult"></div>
+        </section>
+
+        <section class="system" id="plan">
+            <h2>Fitness Membership Plan</h2>
+            <div class="input">
+                <label for="goal">Fitness Goal:</label>
+                <input type="text" id="goal" placeholder="Enter fitness goal">
+            </div>
+            <button onclick="plan()">Suggest Plan</button>
+            <div class="result" id="fresult"></div>
+        </section>
+
+        <section class="system" id="ebill">
+            <h2>Electricity Bill Calculation</h2>
+            <div class="input">
+                <label for="units">Units Used:</label>
+                <input type="number" id="units" placeholder="Enter units used">
+            </div>
+            <button onclick="bill()">Calculate Bill</button>
+            <div class="result" id="eresult"></div>
+        </section>
+
+        <section class="system" id="flight">
+            <h2>Flight Ticket Booking System</h2>
+            <div class="input">
+                <label for="class">Flight Class:</label>
+                <input type="text" id="class" placeholder="Enter flight class (Economy, Business)">
+            </div>
+            <div class="input">
+                <label for="weight">Luggage Weight (kg):</label>
+                <input type="number" id="weight" placeholder="Enter luggage weight">
+            </div>
+            <button onclick="flight()">Calculate Fare</button>
+            <div class="result" id="flresult"></div>
+        </section>
+    </div>
+
+    <script>
+        function atm() {
+            const balance = parseFloat(document.getElementById('balance').value);
+            const amount = parseFloat(document.getElementById('amount').value);
+            const enteredpin = document.getElementById('entered-pin').value;
+            const pin = document.getElementById('pin').value;
+
+            if (enteredpin !== pin) {
+                document.getElementById('result').innerText = 'Incorrect PIN.';
+                return;
+            }
+            if (amount > balance) {
+                document.getElementById('result').innerText = 'Insufficient funds.';
+            } else {
+                document.getElementById('result').innerText = 'Withdrawal successful. New balance: ' + (balance - amount);
+            }
+        }
+
+        function amt() {
+            const Amount = parseFloat(document.getElementById('samount').value);
+            const discount = Amount > 100 ? 0.1 : 0; // 10% discount for orders over $100
+            const fAmount = Amount - (Amount * discount);
+            document.getElementById('result1').innerText = 'Final Amount: $' + fAmount.toFixed(2);
+        }
+
+        function grade() {
+            const marks = parseFloat(document.getElementById('marks').value);
+            const attendance = parseFloat(document.getElementById('attendance').value);
+            let grade = 'F';
+
+            if (marks >= 90 && attendance >= 75) grade = 'A';
+            else if (marks >= 80 && attendance >= 70) grade = 'B';
+            else if (marks >= 70 && attendance >=  60) grade = 'C';
+            else if (marks >= 50 && attendance >= 50) grade = 'D';
+
+            document.getElementById('gresult').innerText = 'Grade: ' + grade;
+        }
+
+        function control() {
+            const density = document.getElementById('density').value.toLowerCase();
+            let duration;
+
+            switch (density) {
+                case 'heavy':
+                    duration = '30 seconds';
+                    break;
+                case 'moderate':
+                    duration = '20 seconds';
+                    break;
+                case 'light':
+                    duration = '10 seconds';
+                    break;
+                default:
+                    duration = 'Invalid input';
+            }
+
+            document.getElementById('tresult').innerText = 'Green light duration: ' + duration;
+        }
+
+        function ticket() {
+            const age = parseInt(document.getElementById('age').value);
+            const showtime = parseInt(document.getElementById('time').value);
+            let price;
+
+            if (age < 12) {
+                price = 5; 
+            } else if (age >= 60) {
+                price = 7; 
+            } else {
+                price = 10; 
+            }
+
+            if (showtime < 17) {
+                price *= 0.9; 
+            }
+
+            document.getElementById('tiresult').innerText = 'Ticket Price: $' + price.toFixed(2);
+        }
+
+        function job() {
+            const ascore = parseFloat(document.getElementById('ascore').value);
+            const rscore = parseFloat(document.getElementById('reqscore').value);
+            const result = ascore >= rscore ? 'Applicant meets the criteria.' : 'Applicant does not meet the criteria.';
+            document.getElementById('jresult').innerText = result;
+        }
+
+        function coupon() {
+            const couponcode = document.getElementById('code').value;
+            const ordertotal = parseFloat(document.getElementById('total').value);
+            let discount = 0;
+
+            if (couponcode === 'SAVE10') {
+                discount = 0.1; 
+            } else if (couponcode === 'SAVE20') {
+                discount = 0.2; 
+            }
+
+            const finalamount = ordertotal - (ordertotal * discount);
+            document.getElementById('cresult').innerText = 'Final Amount after coupon: $' + finalamount.toFixed(2);
+        }
+
+        function plan() {
+            const goal = document.getElementById('goal').value.toLowerCase();
+            let suggestion;
+
+            switch (goal) {
+                case 'weight loss':
+                    suggestion = 'Consider a cardio-focused plan.';
+                    break;
+                case 'muscle gain':
+                    suggestion = 'Consider a strength training plan.';
+                    break;
+                case 'endurance':
+                    suggestion = 'Consider a mixed training plan.';
+                    break;
+                default:
+                    suggestion = 'Please specify a valid fitness goal.';
+            }
+
+            document.getElementById('fresult').innerText = suggestion;
+        }
+
+        function bill() {
+            const unitsused = parseFloat(document.getElementById('units').value);
+            let bill;
+
+            if (unitsused <= 100) {
+                bill = unitsused * 0.5; 
+            } else if (unitsused <= 300) {
+                bill = 100 * 0.5 + (unitsused - 100) * 0.75; 
+            } else {
+                bill = 100 * 0.5 + 200 * 0.75 + (unitsused - 300) * 1; 
+            }
+
+            document.getElementById('eresult').innerText = 'Electricity Bill: $' + bill.toFixed(2);
+        }
+
+        function flight() {
+            const fclass = document.getElementById('class').value.toLowerCase();
+            const lweight = parseFloat(document.getElementById('weight').value);
+            let fare;
+
+            if (fclass === 'economy') {
+                fare = 100; 
+            } else if (fclass === 'business') {
+                fare = 200; 
+            } else {
+                fare = 0; 
+            }
+
+            if (lweight > 20) {
+                fare += 50; 
+            }
+
+            document.getElementById('flresult').innerText = 'Total Fare: $' + fare.toFixed(2);
+        }
+    </script>
+</body>
+</html>
